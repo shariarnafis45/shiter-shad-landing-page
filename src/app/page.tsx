@@ -1,16 +1,29 @@
-import { siteConfig } from "@/data/site-data";
+import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+import { Footer } from "@/components/layout/Footer";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { PackagesSection } from "@/components/sections/PackagesSection";
+import { ProductGallery } from "@/components/sections/ProductGallery";
+import { PromoBanner } from "@/components/sections/PromoBanner";
+import { ReviewsSection } from "@/components/sections/ReviewsSection";
+import { TrustHighlights } from "@/components/sections/TrustHighlights";
+import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 
-// Temporary Phase 1 foundation check. Replaced with the full landing page in Phase 2.
 export default function Home() {
   return (
-    <main className="min-h-screen bg-light-background px-page-margin py-16 text-light-on-surface">
-      <div className="mx-auto flex max-w-6xl flex-col gap-gutter-md">
-        <p className="font-label text-label-md text-light-primary">{siteConfig.brandName}</p>
-        <h1 className="font-display text-display-lg-mobile text-date-brown md:text-display-lg">
-          {siteConfig.productName}
-        </h1>
-        <p className="font-body text-body-lg text-light-on-surface-variant">{siteConfig.tagline}</p>
-      </div>
-    </main>
+    <div className="min-h-screen bg-light-background text-light-on-surface">
+      <AnnouncementBar />
+      <main>
+        <HeroSection />
+        <TrustHighlights />
+        <WhyChooseUs />
+        <PromoBanner />
+        <PackagesSection />
+        <ProductGallery />
+        <ReviewsSection />
+        <FAQSection />
+      </main>
+      <Footer />
+    </div>
   );
 }

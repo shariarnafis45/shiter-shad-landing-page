@@ -63,6 +63,7 @@ export type ProductPackage = {
 export type PromoBannerConfig = {
   eyebrow: string;
   description: string;
+  descriptionMobile?: string;
   ctaLabel: string;
   featuredPackageId: string;
 };
@@ -70,7 +71,9 @@ export type PromoBannerConfig = {
 export type TrustHighlight = {
   id: string;
   title: string;
+  titleMobile?: string;
   description: string;
+  descriptionMobile?: string;
   icon: string;
   tone: "peach" | "green";
 };
@@ -80,9 +83,10 @@ export type WhyChooseUsItem = {
   number: string;
   stepLabel: string;
   title: string;
-  description?: string;
-  tags?: string[];
+  description: string;
+  tags: string[];
   icon: string;
+  tone: "peach" | "green";
 };
 
 export type WhyChooseUsContent = {
@@ -94,18 +98,20 @@ export type WhyChooseUsContent = {
 export type PackagesSectionContent = {
   eyebrow: string;
   heading: string;
+  headingMobile?: string;
   subtitle: string;
 };
 
 export type GalleryItem = {
   id: string;
   label: string;
-  title: string;
-  description?: string;
-  descriptionMobile?: string;
+  previewBadge: string;
+  previewTitle: string;
+  previewDescription: string;
+  previewDescriptionMobile?: string;
+  listTitle: string;
   listDescription: string;
   thumbnailLabel: string;
-  chip?: string;
   src: string;
   alt: string;
   width: number;
@@ -129,12 +135,15 @@ export type ReviewMetric = {
 export type ReviewItem = {
   id: string;
   name: string;
+  initials: string;
   location: string;
   customerLabel: string;
   packageLabel: string;
   rating: number;
   quote: string;
+  quoteMobile?: string;
   badgeLabel?: string;
+  highlighted?: boolean;
 };
 
 export type ReviewsSummary = {
@@ -163,6 +172,7 @@ export type FaqItem = {
 
 export type FaqCta = {
   title: string;
+  titleMobile?: string;
   description: string;
   descriptionMobile?: string;
   ctaLabel: string;
