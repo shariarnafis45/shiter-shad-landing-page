@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, useState, type KeyboardEvent } from "react";
 import { faqContent, productPackages, siteConfig } from "@/data/site-data";
 import { toBengaliDigits } from "@/lib/format-bengali";
 import { buildOrderWhatsAppUrl } from "@/lib/whatsapp";
@@ -5,17 +8,39 @@ import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { SectionEyebrow } from "@/components/ui/SectionHeading";
 import { WhatsAppOrderButton } from "@/components/product/WhatsAppOrderButton";
 
-// Static Phase 2 state: first question open. Phase 4 wires accordion toggling.
-const openIndex = 0;
-
 export function FAQSection() {
   const { eyebrow, heading, subtitle, cta, items } = faqContent;
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const defaultPackage = productPackages[0];
   const whatsappHref = buildOrderWhatsAppUrl(siteConfig.whatsappNumber, {
     productName: siteConfig.productName,
     packageLabel: defaultPackage.weightLabel,
     quantity: 1,
   });
+
+  const handleToggle = (index: number) => {
+    setOpenIndex((current) => (current === index ? null : index));
+  };
+
+  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number | null = null;
+
+    if (event.key === "ArrowDown") {
+      nextIndex = (index + 1) % items.length;
+    } else if (event.key === "ArrowUp") {
+      nextIndex = (index - 1 + items.length) % items.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = items.length - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      triggerRefs.current[nextIndex]?.focus();
+    }
+  };
 
   return (
     <section id="faq" className="bg-light-background pt-8 pb-8 lg:pt-16 lg:pb-16">
@@ -53,7 +78,7 @@ export function FAQSection() {
             return (
               <article
                 key={item.id}
-                className={`rounded-[16px] border bg-white ${
+                className={`rounded-[16px] border bg-white transition-colors duration-[120ms] ease-out ${
                   isOpen
                     ? "border-light-primary shadow-[0_8px_20px_rgba(59,35,20,0.06)]"
                     : "border-light-outline-variant"
@@ -61,10 +86,15 @@ export function FAQSection() {
               >
                 <h3>
                   <button
+                    ref={(node) => {
+                      triggerRefs.current[index] = node;
+                    }}
                     id={buttonId}
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={answerId}
+                    onClick={() => handleToggle(index)}
+                    onKeyDown={(event) => handleTriggerKeyDown(event, index)}
                     className={`flex w-full items-center gap-3 rounded-[16px] px-4 text-left lg:gap-4 lg:px-6 ${
                       isOpen ? "pt-4 pb-2 lg:pt-6 lg:pb-4" : "py-4 lg:py-6"
                     }`}
@@ -90,20 +120,19 @@ export function FAQSection() {
                   </button>
                 </h3>
 
-                {isOpen ? (
-                  <div
-                    id={answerId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="px-4 pb-4 lg:px-6 lg:pb-6"
-                  >
-                    <div className="border-t border-light-outline-variant/70 pt-3 lg:pt-4">
-                      <p className="pl-10 font-body text-[14px] leading-[24px] text-light-on-surface-variant lg:pl-12 lg:text-[15px] lg:leading-[26px]">
-                        {item.answer}
-                      </p>
-                    </div>
+                <div
+                  id={answerId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  hidden={!isOpen}
+                  className="px-4 pb-4 lg:px-6 lg:pb-6"
+                >
+                  <div className="border-t border-light-outline-variant/70 pt-3 lg:pt-4">
+                    <p className="pl-10 font-body text-[14px] leading-[24px] text-light-on-surface-variant lg:pl-12 lg:text-[15px] lg:leading-[26px]">
+                      {item.answer}
+                    </p>
                   </div>
-                ) : null}
+                </div>
               </article>
             );
           })}

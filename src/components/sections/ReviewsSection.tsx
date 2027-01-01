@@ -1,8 +1,36 @@
+"use client";
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+  type TouchEvent,
+} from "react";
 import { reviewsContent } from "@/data/site-data";
 import type { ReviewItem, ReviewMetric } from "@/types/site";
 import { toBengaliDigits } from "@/lib/format-bengali";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { SectionEyebrow } from "@/components/ui/SectionHeading";
+
+function subscribeToViewport(callback: () => void) {
+  const desktop = window.matchMedia("(min-width: 1024px)");
+  const tablet = window.matchMedia("(min-width: 768px)");
+  desktop.addEventListener("change", callback);
+  tablet.addEventListener("change", callback);
+
+  return () => {
+    desktop.removeEventListener("change", callback);
+    tablet.removeEventListener("change", callback);
+  };
+}
+
+function getVisibleCountSnapshot() {
+  if (window.matchMedia("(min-width: 1024px)").matches) return 3;
+  if (window.matchMedia("(min-width: 768px)").matches) return 2;
+  return 1;
+}
 
 function ReviewStars({
   count,
@@ -46,21 +74,46 @@ function MetricTile({ metric }: { metric: ReviewMetric }) {
   );
 }
 
-function SliderControls({ dotCount }: { dotCount: number }) {
+function SliderControls({
+  totalDots,
+  activeIndex,
+  canPrev,
+  canNext,
+  onPrev,
+  onNext,
+  onSelect,
+}: {
+  totalDots: number;
+  activeIndex: number;
+  canPrev: boolean;
+  canNext: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+  onSelect: (index: number) => void;
+}) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <div className="flex items-center gap-1.5 lg:gap-2" aria-hidden="true">
-        {Array.from({ length: dotCount }).map((_, index) => {
-          const responsiveVisibility =
-            index < 3 ? "" : index === 3 ? "hidden md:block lg:hidden" : "md:hidden";
+      <div className="flex items-center gap-1.5 lg:gap-2">
+        {Array.from({ length: totalDots }).map((_, index) => {
+          const isActive = index === activeIndex;
+          let responsiveVisibility = "";
+          if (index === totalDots - 2) {
+            responsiveVisibility = "lg:hidden";
+          } else if (index === totalDots - 1) {
+            responsiveVisibility = "md:hidden";
+          }
 
           return (
-            <span
+            <button
               key={index}
-              className={`${
-                index === 0
-                  ? "h-2 w-5 rounded-full bg-date-brown lg:w-6"
-                  : "size-2 rounded-full bg-light-outline-variant/70"
+              type="button"
+              aria-label={`রিভিউ স্লাইড ${toBengaliDigits(index + 1)}`}
+              aria-current={isActive ? "true" : undefined}
+              onClick={() => onSelect(index)}
+              className={`relative h-2 rounded-full transition-colors duration-[120ms] ease-out after:absolute after:-inset-1.5 after:content-[''] ${
+                isActive
+                  ? "w-5 bg-date-brown lg:w-6"
+                  : "w-2 bg-light-outline-variant/70 hover:bg-light-outline"
               } ${responsiveVisibility}`}
             />
           );
@@ -71,14 +124,24 @@ function SliderControls({ dotCount }: { dotCount: number }) {
         <button
           type="button"
           aria-label="আগের রিভিউ"
-          className="flex size-9 items-center justify-center rounded-full border border-light-outline-variant bg-white text-date-brown transition-colors duration-[120ms] ease-out hover:bg-light-surface-container-low lg:size-10"
+          onClick={onPrev}
+          disabled={!canPrev}
+          className={`flex size-9 items-center justify-center rounded-full border border-light-outline-variant bg-white text-date-brown transition-colors duration-[120ms] ease-out lg:size-10 ${
+            canPrev
+              ? "hover:bg-light-surface-container-low"
+              : "cursor-not-allowed opacity-40"
+          }`}
         >
           <MaterialIcon name="arrow_back" className="text-[20px]" />
         </button>
         <button
           type="button"
           aria-label="পরের রিভিউ"
-          className="flex size-9 items-center justify-center rounded-full bg-date-brown text-on-date-brown transition-colors duration-[120ms] ease-out hover:bg-date-brown-container lg:size-10"
+          onClick={onNext}
+          disabled={!canNext}
+          className={`flex size-9 items-center justify-center rounded-full bg-date-brown text-on-date-brown transition-colors duration-[120ms] ease-out lg:size-10 ${
+            canNext ? "hover:bg-date-brown-container" : "cursor-not-allowed opacity-40"
+          }`}
         >
           <MaterialIcon name="arrow_forward" className="text-[20px]" />
         </button>
@@ -149,6 +212,90 @@ function ReviewCard({ review }: { review: ReviewItem }) {
 
 export function ReviewsSection() {
   const { eyebrow, heading, disclaimer, disclaimerMobile, summary, items } = reviewsContent;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [stepPx, setStepPx] = useState(0);
+  const visibleCount = useSyncExternalStore(
+    subscribeToViewport,
+    getVisibleCountSnapshot,
+    () => 3,
+  );
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const maxIndex = Math.max(0, items.length - visibleCount);
+  const safeIndex = Math.min(activeIndex, maxIndex);
+  const canPrev = safeIndex > 0;
+  const canNext = safeIndex < maxIndex;
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    const firstCard = track?.firstElementChild;
+
+    if (!viewport || !track || !(firstCard instanceof HTMLElement)) return;
+
+    const measureStep = () => {
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+      setStepPx(firstCard.getBoundingClientRect().width + gap);
+    };
+
+    measureStep();
+    const observer = new ResizeObserver(measureStep);
+    observer.observe(viewport);
+    observer.observe(firstCard);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const goPrev = () => {
+    if (safeIndex > 0) setActiveIndex(safeIndex - 1);
+  };
+
+  const goNext = () => {
+    if (safeIndex < maxIndex) setActiveIndex(safeIndex + 1);
+  };
+
+  const goTo = (index: number) => {
+    setActiveIndex(Math.max(0, Math.min(index, maxIndex)));
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goPrev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goNext();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      goTo(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      goTo(maxIndex);
+    }
+  };
+
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length !== 1) return;
+    touchStartRef.current = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+    };
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+
+    const deltaX = event.changedTouches[0].clientX - start.x;
+    const deltaY = event.changedTouches[0].clientY - start.y;
+
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+    if (deltaX < 0) goNext();
+    else goPrev();
+  };
 
   return (
     <section id="reviews" className="bg-light-surface-container-low pt-8 pb-8 lg:pt-16 lg:pb-16">
@@ -217,13 +364,30 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col lg:mt-0">
+        <div className="mt-4 flex flex-col lg:mt-0" onKeyDown={handleKeyDown}>
           <div className="order-2 mt-3.5 lg:order-1 lg:mt-8 lg:mb-8">
-            <SliderControls dotCount={items.length} />
+            <SliderControls
+              totalDots={items.length}
+              activeIndex={safeIndex}
+              canPrev={canPrev}
+              canNext={canNext}
+              onPrev={goPrev}
+              onNext={goNext}
+              onSelect={goTo}
+            />
           </div>
 
-          <div className="order-1 overflow-hidden lg:order-2">
-            <div className="flex items-start gap-6 lg:items-stretch">
+          <div
+            ref={viewportRef}
+            className="order-1 touch-pan-y overflow-hidden lg:order-2"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div
+              ref={trackRef}
+              className="flex items-start gap-6 transition-transform duration-300 ease-out lg:items-stretch"
+              style={{ transform: `translateX(-${safeIndex * stepPx}px)` }}
+            >
               {items.map((review) => (
                 <ReviewCard key={review.id} review={review} />
               ))}

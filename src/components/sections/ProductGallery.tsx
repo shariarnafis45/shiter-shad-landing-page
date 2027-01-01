@@ -1,14 +1,15 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { galleryContent } from "@/data/site-data";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { SectionEyebrow } from "@/components/ui/SectionHeading";
 
-// Static preview of the default selected gallery item. Phase 4 wires thumbnail selection.
-const activeIndex = 0;
-
 export function ProductGallery() {
   const { eyebrow, heading, description, items } = galleryContent;
-  const activeItem = items[activeIndex];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeItem = items[activeIndex] ?? items[0];
 
   return (
     <section id="gallery" className="bg-light-background pt-8 pb-8 lg:pt-16 lg:pb-16">
@@ -58,12 +59,15 @@ export function ProductGallery() {
               const isActive = index === activeIndex;
 
               return (
-                <div
+                <button
                   key={item.id}
-                  className={`flex h-[130px] items-center gap-4 rounded-[20px] border p-4 ${
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveIndex(index)}
+                  className={`flex h-[130px] w-full items-center gap-4 rounded-[20px] border p-4 text-left transition-colors duration-[120ms] ease-out ${
                     isActive
                       ? "border-date-brown bg-date-brown text-on-date-brown shadow-[0_10px_22px_rgba(59,35,20,0.16)]"
-                      : "border-light-outline-variant bg-light-surface-container-low text-date-brown"
+                      : "border-light-outline-variant bg-light-surface-container-low text-date-brown hover:border-light-outline"
                   }`}
                 >
                   <div
@@ -106,7 +110,7 @@ export function ProductGallery() {
                       {item.listDescription}
                     </p>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -117,9 +121,12 @@ export function ProductGallery() {
               const isActive = index === activeIndex;
 
               return (
-                <div
+                <button
                   key={item.id}
-                  className={`rounded-[14px] border p-2 ${
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveIndex(index)}
+                  className={`rounded-[14px] border p-2 text-center transition-colors duration-[120ms] ease-out ${
                     isActive
                       ? "border-date-brown bg-date-brown"
                       : "border-light-outline-variant bg-white"
@@ -141,7 +148,7 @@ export function ProductGallery() {
                   >
                     {item.thumbnailLabel}
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>

@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="border-t-2 border-jaggery-gold/60 bg-date-brown text-on-date-brown">
-      <div className="container-page flex flex-col items-center pt-8 pb-8 text-center">
+      <div className="container-page flex flex-col items-center pt-8 pb-24 text-center">
         <a
           href="#hero"
           aria-label="শীতের স্বাদ — উপরে যান"
