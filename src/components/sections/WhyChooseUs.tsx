@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { whyChooseUsContent } from "@/data/site-data";
 import { toBengaliDigits } from "@/lib/format-bengali";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
@@ -74,49 +75,51 @@ export function WhyChooseUs() {
                 aria-current={isActive ? "step" : undefined}
                 className={`transition-[flex-grow,background-color,color,box-shadow,border-color] duration-[240ms] ease-[cubic-bezier(0.2,0,0,1)] ${
                   isActive
-                    ? "rounded-[16px] bg-date-brown p-4 text-on-date-brown shadow-[0_20px_40px_rgba(59,35,20,0.18)] lg:flex lg:h-[300px] lg:min-w-0 lg:flex-col lg:grow-[383] lg:basis-0 lg:rounded-[20px] lg:p-6"
-                    : "h-[60px] rounded-[16px] border border-light-outline-variant bg-white text-date-brown lg:flex lg:h-[300px] lg:min-w-0 lg:flex-1 lg:basis-0 lg:grow-[224] lg:flex-col lg:rounded-[20px] lg:p-6 lg:hover:border-light-outline lg:hover:shadow-[0_10px_24px_rgba(59,35,20,0.08)]"
+                    ? "rounded-[16px] bg-date-brown p-4 text-on-date-brown shadow-[0_20px_40px_rgba(59,35,20,0.18)] lg:flex lg:h-[416px] lg:min-w-0 lg:flex-[2] lg:flex-col lg:rounded-[20px] lg:p-6"
+                    : "rounded-[16px] border border-light-outline-variant bg-white p-4 text-date-brown lg:flex lg:h-[416px] lg:min-w-0 lg:flex-1 lg:flex-col lg:rounded-[20px] lg:p-6 lg:hover:border-light-outline lg:hover:shadow-[0_10px_24px_rgba(59,35,20,0.08)]"
                 }`}
               >
                 {/* Mobile accordion */}
-                <div className={isActive ? "lg:hidden" : "h-full lg:hidden"}>
+                <div className="lg:hidden">
                   <button
                     type="button"
                     aria-expanded={isActive}
                     aria-controls={descriptionId}
                     onClick={() => handleSelect(index)}
-                    className={`flex w-full items-center text-left transition-[background-color,opacity] duration-[120ms] ease-out ${
-                      isActive
-                        ? "gap-2.5 active:opacity-90"
-                        : "h-full gap-3.5 rounded-[12px] px-4 hover:bg-light-surface-container-low/60 active:bg-light-surface-container-low"
-                    }`}
+                    className="flex w-full items-center gap-2 text-left transition-opacity duration-[120ms] ease-out active:opacity-90"
                   >
-                    {isActive ? (
-                      <span className="rounded-full bg-jaggery-gold px-2.5 py-1 font-label text-label-sm leading-[18px] font-semibold text-on-jaggery-gold">
-                        {item.number}
-                      </span>
-                    ) : (
-                      <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-light-surface-container font-label text-[12px] leading-none font-semibold text-light-on-surface-variant">
-                        {item.number}
-                      </span>
-                    )}
-                    <span className="min-w-0 flex-1 font-headline text-[18px] leading-[26px] font-semibold">
-                      {item.title}
+                    <span
+                      className={`relative size-14 shrink-0 overflow-hidden rounded-[12px] ${
+                        isActive ? "ring-1 ring-jaggery-gold/50" : ""
+                      }`}
+                    >
+                      <Image
+                        src={item.image.src}
+                        alt={item.image.alt}
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                      />
                     </span>
-                    {isActive ? (
-                      <MaterialIcon name={item.icon} className="shrink-0 text-[20px]" />
-                    ) : (
+
+                    <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
                       <span
-                        className={`flex size-5 shrink-0 items-center justify-center ${
-                          item.tone === "peach"
-                            ? "text-light-primary"
-                            : "text-light-secondary"
+                        className={`rounded-full px-2 py-0.5 font-label text-[12px] leading-[18px] font-semibold ${
+                          isActive
+                            ? "bg-jaggery-gold text-on-jaggery-gold"
+                            : "bg-light-surface-container text-light-on-surface-variant"
                         }`}
                       >
-                        <MaterialIcon name={item.icon} className="text-[20px]" />
+                        {item.stepLabel}
                       </span>
-                    )}
+                      <span className="font-headline text-[18px] leading-[26px] font-semibold">
+                        {item.title}
+                      </span>
+                    </span>
+
+                    <MaterialIcon name={item.icon} className="text-[20px]" />
                   </button>
+
                   <div id={descriptionId} hidden={!isActive} className="animate-panel-enter">
                     <p className="mt-3 font-body text-[15px] leading-[25px] text-on-date-brown-container">
                       {item.description}
@@ -129,61 +132,77 @@ export function WhyChooseUs() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => handleSelect(index)}
-                  className={`hidden h-full w-full text-left active:opacity-95 ${
-                    isActive
-                      ? "lg:flex flex-col"
-                      : "lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr]"
-                  }`}
+                  className="hidden h-full w-full text-left active:opacity-95 lg:flex lg:flex-col"
                 >
-                  {isActive ? (
-                    <>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="rounded-full bg-jaggery-gold px-3 py-1 font-label text-label-sm font-semibold text-on-jaggery-gold">
-                          {item.stepLabel}
-                        </span>
-                        <span className="flex size-11 items-center justify-center rounded-[12px] bg-date-brown-container text-on-date-brown">
-                          <MaterialIcon name={item.icon} className="text-[22px]" />
-                        </span>
-                      </div>
-
-                      <div className="mt-auto">
-                        <span className="block font-headline text-headline-md">
-                          {item.title}
-                        </span>
-                        <p className="mt-2 font-body text-body-md leading-[26px] text-on-date-brown-container">
-                          {item.description}
-                        </p>
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {item.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-full bg-date-brown-container px-3 py-1 font-label text-label-sm text-on-date-brown-container"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <span className="w-fit justify-self-start self-start rounded-full bg-light-surface-container px-2.5 py-1 font-label text-label-sm leading-none font-semibold">
-                        {item.stepLabel}
-                      </span>
-                      <span
-                        className={`col-start-2 row-start-1 flex size-11 items-center justify-center justify-self-end self-start rounded-[12px] ${
-                          item.tone === "peach"
+                  <span className="flex items-center justify-between gap-3">
+                    <span
+                      className={`rounded-full px-3 py-1 font-label text-label-sm leading-[18px] font-semibold ${
+                        isActive
+                          ? "bg-jaggery-gold text-on-jaggery-gold"
+                          : "bg-light-surface-container text-light-on-surface-variant"
+                      }`}
+                    >
+                      {item.stepLabel}
+                    </span>
+                    <span
+                      className={`flex size-11 items-center justify-center rounded-[12px] ${
+                        isActive
+                          ? "bg-date-brown-container text-on-date-brown"
+                          : item.tone === "peach"
                             ? "bg-light-surface-variant text-light-primary"
                             : "bg-light-secondary-container text-light-secondary"
-                        }`}
-                      >
-                        <MaterialIcon name={item.icon} className="text-[22px]" />
+                      }`}
+                    >
+                      <MaterialIcon name={item.icon} className="text-[22px]" />
+                    </span>
+                  </span>
+
+                  <span
+                    className={`relative mt-3 block h-[160px] w-full overflow-hidden rounded-[12px] ${
+                      isActive ? "border border-jaggery-gold/50" : ""
+                    }`}
+                  >
+                    <Image
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      fill
+                      sizes={
+                        isActive
+                          ? "(min-width: 1024px) 340px, 56px"
+                          : "(min-width: 1024px) 176px, 56px"
+                      }
+                      className="object-cover"
+                    />
+                  </span>
+
+                  <span className="mt-auto flex flex-col items-start">
+                    <span
+                      className={
+                        isActive
+                          ? "font-headline text-headline-md"
+                          : "font-headline text-[18px] leading-[26px] font-semibold"
+                      }
+                    >
+                      {item.title}
+                    </span>
+                    {isActive ? (
+                      <span className="mt-2 font-body text-body-md leading-[26px] text-on-date-brown-container">
+                        {item.description}
                       </span>
-                      <span className="col-span-2 col-start-1 row-start-2 min-w-0 self-end font-headline text-[18px] leading-[26px] font-semibold">
-                        {item.title}
-                      </span>
-                    </>
-                  )}
+                    ) : null}
+                    <span className={`flex flex-wrap gap-2 ${isActive ? "mt-4" : "mt-2"}`}>
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={`rounded-full bg-date-brown-container px-3 py-1 font-label text-label-sm leading-[18px] ${
+                            isActive ? "text-on-date-brown-container" : "text-on-date-brown"
+                          }`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
                 </button>
               </article>
             );

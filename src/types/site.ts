@@ -87,6 +87,10 @@ export type WhyChooseUsItem = {
   tags: string[];
   icon: string;
   tone: "peach" | "green";
+  image: {
+    src: string;
+    alt: string;
+  };
 };
 
 export type WhyChooseUsContent = {

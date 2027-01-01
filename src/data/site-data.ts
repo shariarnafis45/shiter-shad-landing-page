@@ -160,6 +160,10 @@ export const whyChooseUsContent: WhyChooseUsContent = {
       tags: ["পরিষ্কার মাটির হাঁড়ি", "শীতের টাটকা রস"],
       icon: "park",
       tone: "peach",
+      image: {
+        src: "/images/why_sap_collection.jpg",
+        alt: "গাছের সাথে বাঁধা মাটির হাঁড়িতে আখের রস সংগ্রহের ছবি",
+      },
     },
     {
       id: "slow-cook",
@@ -170,6 +174,10 @@ export const whyChooseUsContent: WhyChooseUsContent = {
       tags: ["স্বাভাবিক দানা", "খাঁটি ঘ্রাণ"],
       icon: "local_fire_department",
       tone: "peach",
+      image: {
+        src: "/images/why_slow_boiling.jpg",
+        alt: "চুলার আঁচে কড়াইতে ধীরে জ্বাল দেওয়া খেজুরের রসের ছবি",
+      },
     },
     {
       id: "pitha-payesh",
@@ -180,6 +188,10 @@ export const whyChooseUsContent: WhyChooseUsContent = {
       tags: ["ভাপা ও চিতই পিঠা", "ঘন পায়েসের স্বাদ"],
       icon: "room_service",
       tone: "green",
+      image: {
+        src: "/images/gallery_pitha.jpg",
+        alt: "পিঠা ও পায়েসের সাথে খেজুরের গুড় পরিবেশনের ছবি",
+      },
     },
     {
       id: "safe-packaging",
@@ -190,6 +202,10 @@ export const whyChooseUsContent: WhyChooseUsContent = {
       tags: ["ফুড-গ্রেড বক্স", "আর্দ্রতা প্রতিরোধী সিল"],
       icon: "verified_user",
       tone: "green",
+      image: {
+        src: "/images/gallery_packaging.jpg",
+        alt: "ফুড-গ্রেড বক্সে খেজুরের পাটালি গুড়ের প্যাকেট",
+      },
     },
   ],
 };
