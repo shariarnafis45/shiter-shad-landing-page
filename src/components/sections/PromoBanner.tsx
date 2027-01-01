@@ -1,10 +1,16 @@
-import { promoBannerConfig } from "@/data/site-data";
+import { promoBannerConfig, siteConfig } from "@/data/site-data";
 import { formatPrice } from "@/lib/format-bengali";
 import { getPackageById } from "@/lib/pricing";
-import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import { buildOrderWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppOrderButton } from "@/components/product/WhatsAppOrderButton";
 
 export function PromoBanner() {
   const featuredPackage = getPackageById(promoBannerConfig.featuredPackageId);
+  const whatsappHref = buildOrderWhatsAppUrl(siteConfig.whatsappNumber, {
+    productName: siteConfig.productName,
+    packageLabel: featuredPackage.weightLabel,
+    quantity: 1,
+  });
 
   return (
     <section aria-label="মৌসুমি বিশেষ প্যাক" className="bg-light-background pb-9 lg:pt-14 lg:pb-8">
@@ -25,13 +31,11 @@ export function PromoBanner() {
             </p>
           </div>
 
-          <button
-            type="button"
+          <WhatsAppOrderButton
+            href={whatsappHref}
+            label={promoBannerConfig.ctaLabel}
             className="flex h-[52px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-jaggery-gold px-6 font-label text-label-lg font-semibold text-on-jaggery-gold transition-colors duration-[120ms] ease-out hover:bg-jaggery-gold/90 lg:h-[50px] lg:w-auto lg:min-w-[164px] lg:gap-2"
-          >
-            <MaterialIcon name="sms" className="text-[18px]" />
-            {promoBannerConfig.ctaLabel}
-          </button>
+          />
         </div>
       </div>
     </section>

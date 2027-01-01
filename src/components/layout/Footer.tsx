@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { brandAssets, footerContent, siteConfig } from "@/data/site-data";
+import { buildContactWhatsAppUrl } from "@/lib/whatsapp";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { FacebookIcon } from "@/components/ui/FacebookIcon";
 
 export function Footer() {
-  const whatsappHref = `https://wa.me/${siteConfig.whatsappNumber}`;
+  const whatsappHref = buildContactWhatsAppUrl(siteConfig.whatsappNumber);
 
   return (
     <footer className="border-t-2 border-jaggery-gold/60 bg-date-brown text-on-date-brown">
@@ -49,15 +50,26 @@ export function Footer() {
             </span>
           )}
 
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={footerContent.contactLabels.whatsapp}
-            className="flex size-10 items-center justify-center rounded-full bg-whatsapp text-on-whatsapp transition-colors duration-[120ms] ease-out hover:bg-whatsapp/90 lg:size-11"
-          >
-            <WhatsAppIcon className="size-[18px] lg:size-5" />
-          </a>
+          {whatsappHref ? (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={footerContent.contactLabels.whatsapp}
+              className="flex size-10 items-center justify-center rounded-full bg-whatsapp text-on-whatsapp transition-colors duration-[120ms] ease-out hover:bg-whatsapp/90 lg:size-11"
+            >
+              <WhatsAppIcon className="size-[18px] lg:size-5" />
+            </a>
+          ) : (
+            <span
+              role="img"
+              aria-label="WhatsApp নম্বর শীঘ্রই যোগ করা হবে"
+              title="WhatsApp নম্বর শীঘ্রই যোগ করা হবে"
+              className="flex size-10 items-center justify-center rounded-full bg-whatsapp text-on-whatsapp/80 lg:size-11"
+            >
+              <WhatsAppIcon className="size-[18px] lg:size-5" />
+            </span>
+          )}
 
           {siteConfig.facebookUrl ? (
             <a

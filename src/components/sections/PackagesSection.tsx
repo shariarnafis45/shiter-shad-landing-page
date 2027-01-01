@@ -1,15 +1,21 @@
-import { packagesSectionContent, productPackages } from "@/data/site-data";
+import { packagesSectionContent, productPackages, siteConfig } from "@/data/site-data";
 import type { ProductPackage } from "@/types/site";
+import { buildOrderWhatsAppUrl } from "@/lib/whatsapp";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Price } from "@/components/ui/Price";
 import { SectionEyebrow } from "@/components/ui/SectionHeading";
+import { WhatsAppOrderButton } from "@/components/product/WhatsAppOrderButton";
 
-// Static Phase 2 package cards. Phase 3 wires WhatsApp order links and shared order state.
 function PackageCard({ productPackage }: { productPackage: ProductPackage }) {
   const { name, weightLabel, boxLabel, price, compareAtPrice, badge, badgeMobile, featured } =
     productPackage;
   const features = productPackage.features;
   const featuresMobile = productPackage.featuresMobile ?? features;
+  const whatsappHref = buildOrderWhatsAppUrl(siteConfig.whatsappNumber, {
+    productName: siteConfig.productName,
+    packageLabel: weightLabel,
+    quantity: 1,
+  });
 
   return (
     <article
@@ -118,17 +124,15 @@ function PackageCard({ productPackage }: { productPackage: ProductPackage }) {
       </ul>
 
       <div className="mt-5 flex flex-1 flex-col justify-end lg:mt-6">
-        <button
-          type="button"
+        <WhatsAppOrderButton
+          href={whatsappHref}
+          label="অর্ডার করুন"
           className={`flex h-[38px] w-full items-center justify-center gap-2 rounded-full px-4 font-label text-label-lg font-semibold transition-colors duration-[120ms] ease-out lg:h-[54px] ${
             featured
               ? "bg-jaggery-gold text-on-jaggery-gold hover:bg-jaggery-gold/90"
               : "bg-whatsapp text-on-whatsapp hover:bg-whatsapp/90"
           }`}
-        >
-          <MaterialIcon name="sms" className="text-[18px]" />
-          অর্ডার করুন
-        </button>
+        />
       </div>
     </article>
   );

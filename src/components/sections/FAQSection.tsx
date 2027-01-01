@@ -1,13 +1,21 @@
-import { faqContent } from "@/data/site-data";
+import { faqContent, productPackages, siteConfig } from "@/data/site-data";
 import { toBengaliDigits } from "@/lib/format-bengali";
+import { buildOrderWhatsAppUrl } from "@/lib/whatsapp";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { SectionEyebrow } from "@/components/ui/SectionHeading";
+import { WhatsAppOrderButton } from "@/components/product/WhatsAppOrderButton";
 
 // Static Phase 2 state: first question open. Phase 4 wires accordion toggling.
 const openIndex = 0;
 
 export function FAQSection() {
   const { eyebrow, heading, subtitle, cta, items } = faqContent;
+  const defaultPackage = productPackages[0];
+  const whatsappHref = buildOrderWhatsAppUrl(siteConfig.whatsappNumber, {
+    productName: siteConfig.productName,
+    packageLabel: defaultPackage.weightLabel,
+    quantity: 1,
+  });
 
   return (
     <section id="faq" className="bg-light-background pt-8 pb-8 lg:pt-16 lg:pb-16">
@@ -28,13 +36,11 @@ export function FAQSection() {
             <p className="mt-2 font-body text-[14px] leading-[22px] text-on-date-brown-container">
               {cta.description}
             </p>
-            <button
-              type="button"
+            <WhatsAppOrderButton
+              href={whatsappHref}
+              label={cta.ctaLabel}
               className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-jaggery-gold px-4 font-label text-label-lg font-semibold text-on-jaggery-gold transition-colors duration-[120ms] ease-out hover:bg-jaggery-gold/90"
-            >
-              <MaterialIcon name="sms" className="text-[18px]" />
-              {cta.ctaLabel}
-            </button>
+            />
           </div>
         </div>
 
@@ -111,13 +117,12 @@ export function FAQSection() {
                 {cta.descriptionMobile ?? cta.description}
               </p>
             </div>
-            <button
-              type="button"
+            <WhatsAppOrderButton
+              href={whatsappHref}
+              label={cta.ctaLabel}
+              icon={<MaterialIcon name="sms" className="text-[16px]" />}
               className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-jaggery-gold px-3 font-label text-[13px] leading-[18px] font-semibold text-on-jaggery-gold transition-colors duration-[120ms] ease-out hover:bg-jaggery-gold/90"
-            >
-              <MaterialIcon name="sms" className="text-[16px]" />
-              {cta.ctaLabel}
-            </button>
+            />
           </div>
         </div>
       </div>
