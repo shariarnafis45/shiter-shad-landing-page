@@ -64,10 +64,10 @@ export function ProductGallery() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveIndex(index)}
-                  className={`flex h-[130px] w-full items-center gap-4 rounded-[20px] border p-4 text-left transition-colors duration-[120ms] ease-out ${
+                  className={`flex h-[130px] w-full items-center gap-4 rounded-[20px] border p-4 text-left transition-[background-color,border-color,color,transform] duration-[120ms] ease-out active:scale-[0.99] ${
                     isActive
                       ? "border-date-brown bg-date-brown text-on-date-brown shadow-[0_10px_22px_rgba(59,35,20,0.16)]"
-                      : "border-light-outline-variant bg-light-surface-container-low text-date-brown hover:border-light-outline"
+                      : "border-light-outline-variant bg-light-surface-container-low text-date-brown hover:border-light-outline hover:bg-white active:bg-light-surface-container"
                   }`}
                 >
                   <div
@@ -126,10 +126,10 @@ export function ProductGallery() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveIndex(index)}
-                  className={`rounded-[14px] border p-2 text-center transition-colors duration-[120ms] ease-out ${
+                  className={`rounded-[14px] border p-2 text-center transition-[background-color,border-color,transform] duration-[120ms] ease-out active:scale-[0.98] ${
                     isActive
                       ? "border-date-brown bg-date-brown"
-                      : "border-light-outline-variant bg-white"
+                      : "border-light-outline-variant bg-white hover:border-light-outline active:bg-light-surface-container-low"
                   }`}
                 >
                   <div className="relative h-16 w-full overflow-hidden rounded-[8px]">

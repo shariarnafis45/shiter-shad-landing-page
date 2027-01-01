@@ -210,3 +210,13 @@ export type NavigationContent = {
     alt: string;
   };
 };
+
+export type OrderPopupContent = {
+  reminderLabel: string;
+  heading: string;
+  subtitle: string;
+  ctaLabel: string;
+  closeLabel: string;
+  delayMs: number;
+  storageKey: string;
+};

@@ -45,7 +45,7 @@ export function FloatingBottomNav() {
         href={item.href}
         aria-current={isActive ? "location" : undefined}
         onClick={() => setActiveId(item.id)}
-        className={`flex h-9 items-center gap-1.5 rounded-full px-4 font-label text-[13px] leading-[18px] font-semibold transition-colors duration-[120ms] ease-out ${
+        className={`flex h-9 items-center gap-1.5 rounded-full px-4 font-label text-[13px] leading-[18px] font-semibold transition-[background-color,color,transform] duration-[120ms] ease-out active:scale-95 ${
           isActive
             ? "bg-date-brown text-on-date-brown"
             : "text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-date-brown"
@@ -66,7 +66,7 @@ export function FloatingBottomNav() {
         href={item.href}
         aria-current={isActive ? "location" : undefined}
         onClick={() => setActiveId(item.id)}
-        className={`flex h-11 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 font-label text-[13px] leading-[18px] font-semibold transition-colors duration-[120ms] ease-out ${
+        className={`flex h-11 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 font-label text-[13px] leading-[18px] font-semibold transition-[background-color,color,transform] duration-[120ms] ease-out active:scale-95 ${
           isActive
             ? "bg-date-brown text-on-date-brown"
             : "text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-date-brown"
@@ -91,7 +91,7 @@ export function FloatingBottomNav() {
             href={center.href}
             aria-label="শীতের স্বাদ — উপরে যান"
             onClick={() => setActiveId(items[0]?.id ?? "")}
-            className="relative -mt-8 mx-2 h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-jaggery-gold bg-light-surface shadow-lg transition-transform duration-[120ms] ease-out hover:scale-105"
+            className="relative -mt-8 mx-2 h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-jaggery-gold bg-light-surface shadow-lg transition-transform duration-[120ms] ease-out hover:scale-105 active:scale-100"
           >
             <Image
               src={center.src}
@@ -116,7 +116,7 @@ export function FloatingBottomNav() {
           href={center.href}
           aria-label="শীতের স্বাদ — উপরে যান"
           onClick={() => setActiveId(items[0]?.id ?? "")}
-          className="relative -mt-7 h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-jaggery-gold bg-light-surface shadow-lg transition-transform duration-[120ms] ease-out hover:scale-105"
+          className="relative -mt-7 h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-jaggery-gold bg-light-surface shadow-lg transition-transform duration-[120ms] ease-out hover:scale-105 active:scale-100"
         >
           <Image
             src={center.src}

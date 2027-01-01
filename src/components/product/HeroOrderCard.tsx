@@ -69,7 +69,7 @@ export function HeroOrderCard() {
       <WhatsAppOrderButton
         href={whatsappHref}
         label="অর্ডার করুন"
-        className="mt-4 flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-light-primary px-4 font-label text-label-lg font-semibold text-on-primary shadow-[0_8px_20px_rgba(122,54,0,0.18)] transition-colors duration-[120ms] ease-out hover:bg-light-primary-container"
+        className="mt-4 flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-light-primary px-4 font-label text-label-lg font-semibold text-on-primary shadow-[0_8px_20px_rgba(122,54,0,0.18)] transition-[background-color,transform] duration-[120ms] ease-out hover:bg-light-primary-container active:scale-[0.99] active:bg-light-primary-container"
       />
     </div>
   );

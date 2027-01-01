@@ -132,6 +132,9 @@
 
   --animate-slide-in-side: slideInSide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-slide-in-bottom: slideInBottom 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-out-side: slideOutSide 160ms cubic-bezier(0.3, 0, 1, 1) both;
+  --animate-slide-out-bottom: slideOutBottom 160ms cubic-bezier(0.3, 0, 1, 1) both;
+  --animate-panel-enter: panelEnter 240ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 @keyframes slideInSide {
@@ -149,6 +152,39 @@
   from {
     opacity: 0;
     transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutSide {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes slideOutBottom {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
@@ -175,11 +211,6 @@
 
   button:disabled {
     cursor: not-allowed;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-jaggery-gold);
-    outline-offset: 3px;
   }
 }
 
@@ -221,12 +252,19 @@
   }
 }
 
+/* High-contrast two-tone focus ring visible on both light and dark surfaces. */
+:focus-visible {
+  outline: 2px solid var(--color-date-brown);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-on-date-brown);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }

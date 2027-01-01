@@ -27,9 +27,9 @@ export function QuantityStepper({
         aria-label="পরিমাণ কমান"
         onClick={onDecrement}
         disabled={!canDecrement}
-        className={`flex size-8 items-center justify-center rounded-full transition-colors duration-[120ms] ease-out ${
+        className={`flex size-8 items-center justify-center rounded-full transition-[background-color,color,transform] duration-[120ms] ease-out ${
           canDecrement
-            ? "text-date-brown hover:bg-light-surface-container-low"
+            ? "text-date-brown hover:bg-light-surface-container-low active:scale-95 active:bg-light-surface-container-high"
             : "cursor-not-allowed text-light-outline opacity-60"
         }`}
       >
@@ -46,9 +46,9 @@ export function QuantityStepper({
         aria-label="পরিমাণ বাড়ান"
         onClick={onIncrement}
         disabled={!canIncrement}
-        className={`flex size-8 items-center justify-center rounded-full transition-colors duration-[120ms] ease-out ${
+        className={`flex size-8 items-center justify-center rounded-full transition-[background-color,color,transform] duration-[120ms] ease-out ${
           canIncrement
-            ? "text-date-brown hover:bg-light-surface-container-low"
+            ? "text-date-brown hover:bg-light-surface-container-low active:scale-95 active:bg-light-surface-container-high"
             : "cursor-not-allowed text-light-outline opacity-60"
         }`}
       >

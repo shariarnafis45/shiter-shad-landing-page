@@ -127,10 +127,10 @@ function PackageCard({ productPackage }: { productPackage: ProductPackage }) {
         <WhatsAppOrderButton
           href={whatsappHref}
           label="অর্ডার করুন"
-          className={`flex h-[38px] w-full items-center justify-center gap-2 rounded-full px-4 font-label text-label-lg font-semibold transition-colors duration-[120ms] ease-out lg:h-[54px] ${
+          className={`flex h-[38px] w-full items-center justify-center gap-2 rounded-full px-4 font-label text-label-lg font-semibold transition-[background-color,transform] duration-[120ms] ease-out active:scale-[0.98] lg:h-[54px] ${
             featured
-              ? "bg-jaggery-gold text-on-jaggery-gold hover:bg-jaggery-gold/90"
-              : "bg-whatsapp text-on-whatsapp hover:bg-whatsapp/90"
+              ? "bg-jaggery-gold text-on-jaggery-gold hover:bg-jaggery-gold/90 active:bg-jaggery-gold/80"
+              : "bg-whatsapp text-on-whatsapp hover:bg-whatsapp/90 active:bg-whatsapp/80"
           }`}
         />
       </div>

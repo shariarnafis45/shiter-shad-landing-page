@@ -34,7 +34,7 @@ export function PromoBanner() {
           <WhatsAppOrderButton
             href={whatsappHref}
             label={promoBannerConfig.ctaLabel}
-            className="flex h-[52px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-jaggery-gold px-6 font-label text-label-lg font-semibold text-on-jaggery-gold transition-colors duration-[120ms] ease-out hover:bg-jaggery-gold/90 lg:h-[50px] lg:w-auto lg:min-w-[164px] lg:gap-2"
+            className="flex h-[52px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-jaggery-gold px-6 font-label text-label-lg font-semibold text-on-jaggery-gold transition-[background-color,transform] duration-[120ms] ease-out hover:bg-jaggery-gold/90 active:scale-[0.98] active:bg-jaggery-gold/80 lg:h-[50px] lg:w-auto lg:min-w-[164px] lg:gap-2"
           />
         </div>
       </div>

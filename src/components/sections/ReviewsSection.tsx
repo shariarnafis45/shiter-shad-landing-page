@@ -110,7 +110,7 @@ function SliderControls({
               aria-label={`রিভিউ স্লাইড ${toBengaliDigits(index + 1)}`}
               aria-current={isActive ? "true" : undefined}
               onClick={() => onSelect(index)}
-              className={`relative h-2 rounded-full transition-colors duration-[120ms] ease-out after:absolute after:-inset-1.5 after:content-[''] ${
+              className={`relative h-2 rounded-full transition-[background-color,transform] duration-[120ms] ease-out after:absolute after:-inset-1.5 after:content-[''] active:scale-90 ${
                 isActive
                   ? "w-5 bg-date-brown lg:w-6"
                   : "w-2 bg-light-outline-variant/70 hover:bg-light-outline"
@@ -126,9 +126,9 @@ function SliderControls({
           aria-label="আগের রিভিউ"
           onClick={onPrev}
           disabled={!canPrev}
-          className={`flex size-9 items-center justify-center rounded-full border border-light-outline-variant bg-white text-date-brown transition-colors duration-[120ms] ease-out lg:size-10 ${
+          className={`flex size-9 items-center justify-center rounded-full border border-light-outline-variant bg-white text-date-brown transition-[background-color,transform] duration-[120ms] ease-out lg:size-10 ${
             canPrev
-              ? "hover:bg-light-surface-container-low"
+              ? "hover:bg-light-surface-container-low active:scale-95 active:bg-light-surface-container"
               : "cursor-not-allowed opacity-40"
           }`}
         >
@@ -139,8 +139,10 @@ function SliderControls({
           aria-label="পরের রিভিউ"
           onClick={onNext}
           disabled={!canNext}
-          className={`flex size-9 items-center justify-center rounded-full bg-date-brown text-on-date-brown transition-colors duration-[120ms] ease-out lg:size-10 ${
-            canNext ? "hover:bg-date-brown-container" : "cursor-not-allowed opacity-40"
+          className={`flex size-9 items-center justify-center rounded-full bg-date-brown text-on-date-brown transition-[background-color,transform] duration-[120ms] ease-out lg:size-10 ${
+            canNext
+              ? "hover:bg-date-brown-container active:scale-95"
+              : "cursor-not-allowed opacity-40"
           }`}
         >
           <MaterialIcon name="arrow_forward" className="text-[20px]" />

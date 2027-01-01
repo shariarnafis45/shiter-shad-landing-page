@@ -35,7 +35,7 @@ export function Footer() {
             <a
               href={`tel:${siteConfig.phoneNumber}`}
               aria-label={footerContent.contactLabels.phone}
-              className="flex size-10 items-center justify-center rounded-full bg-light-primary text-on-primary transition-colors duration-[120ms] ease-out hover:bg-light-primary-container lg:size-11"
+              className="flex size-10 items-center justify-center rounded-full bg-light-primary text-on-primary transition-[background-color,transform] duration-[120ms] ease-out hover:bg-light-primary-container active:scale-95 lg:size-11"
             >
               <MaterialIcon name="call" className="text-[19px] lg:text-[20px]" />
             </a>
@@ -56,7 +56,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={footerContent.contactLabels.whatsapp}
-              className="flex size-10 items-center justify-center rounded-full bg-whatsapp text-on-whatsapp transition-colors duration-[120ms] ease-out hover:bg-whatsapp/90 lg:size-11"
+              className="flex size-10 items-center justify-center rounded-full bg-whatsapp text-on-whatsapp transition-[background-color,transform] duration-[120ms] ease-out hover:bg-whatsapp/90 active:scale-95 lg:size-11"
             >
               <WhatsAppIcon className="size-[18px] lg:size-5" />
             </a>
@@ -77,7 +77,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={footerContent.contactLabels.facebook}
-              className="flex size-10 items-center justify-center rounded-full bg-date-brown-container text-on-date-brown transition-colors duration-[120ms] ease-out hover:bg-date-brown-container/80 lg:size-11"
+              className="flex size-10 items-center justify-center rounded-full bg-date-brown-container text-on-date-brown transition-[background-color,transform] duration-[120ms] ease-out hover:bg-date-brown-container/80 active:scale-95 lg:size-11"
             >
               <FacebookIcon className="size-[17px] lg:size-[18px]" />
             </a>

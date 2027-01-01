@@ -40,7 +40,7 @@ export function HeroSection() {
 
             <a
               href="#packages"
-              className="mt-7 hidden h-[52px] items-center justify-center rounded-full bg-light-surface px-6 font-label text-label-lg font-semibold text-date-brown transition-colors duration-[120ms] ease-out hover:bg-light-surface-container-low lg:inline-flex"
+              className="mt-7 hidden h-[52px] items-center justify-center rounded-full bg-light-surface px-6 font-label text-label-lg font-semibold text-date-brown transition-[background-color,transform] duration-[120ms] ease-out hover:bg-light-surface-container-low active:scale-[0.98] active:bg-light-surface-container-high lg:inline-flex"
             >
               {heroContent.ctaLabel}
             </a>

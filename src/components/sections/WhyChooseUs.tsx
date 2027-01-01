@@ -47,7 +47,7 @@ export function WhyChooseUs() {
                 type="button"
                 aria-label="আগের ধাপ"
                 onClick={handlePrevious}
-                className="flex size-10 items-center justify-center rounded-full border border-light-outline-variant bg-white text-date-brown transition-colors duration-[120ms] ease-out hover:bg-light-surface-container-low"
+                className="flex size-10 items-center justify-center rounded-full border border-light-outline-variant bg-white text-date-brown transition-[background-color,transform] duration-[120ms] ease-out hover:bg-light-surface-container-low active:scale-95 active:bg-light-surface-container"
               >
                 <MaterialIcon name="arrow_back" className="text-[20px]" />
               </button>
@@ -55,7 +55,7 @@ export function WhyChooseUs() {
                 type="button"
                 aria-label="পরের ধাপ"
                 onClick={handleNext}
-                className="flex size-10 items-center justify-center rounded-full bg-date-brown text-on-date-brown transition-colors duration-[120ms] ease-out hover:bg-date-brown-container"
+                className="flex size-10 items-center justify-center rounded-full bg-date-brown text-on-date-brown transition-[background-color,transform] duration-[120ms] ease-out hover:bg-date-brown-container active:scale-95"
               >
                 <MaterialIcon name="arrow_forward" className="text-[20px]" />
               </button>
@@ -72,10 +72,10 @@ export function WhyChooseUs() {
               <article
                 key={item.id}
                 aria-current={isActive ? "step" : undefined}
-                className={`transition-[flex-grow,background-color,color,box-shadow] duration-[240ms] ease-[cubic-bezier(0.2,0,0,1)] ${
+                className={`transition-[flex-grow,background-color,color,box-shadow,border-color] duration-[240ms] ease-[cubic-bezier(0.2,0,0,1)] ${
                   isActive
                     ? "rounded-[16px] bg-date-brown p-4 text-on-date-brown shadow-[0_20px_40px_rgba(59,35,20,0.18)] lg:flex lg:h-[300px] lg:min-w-0 lg:flex-col lg:grow-[383] lg:basis-0 lg:rounded-[20px] lg:p-6"
-                    : "h-[60px] rounded-[16px] border border-light-outline-variant bg-white text-date-brown lg:flex lg:h-[300px] lg:min-w-0 lg:flex-1 lg:basis-0 lg:grow-[224] lg:flex-col lg:rounded-[20px] lg:p-6"
+                    : "h-[60px] rounded-[16px] border border-light-outline-variant bg-white text-date-brown lg:flex lg:h-[300px] lg:min-w-0 lg:flex-1 lg:basis-0 lg:grow-[224] lg:flex-col lg:rounded-[20px] lg:p-6 lg:hover:border-light-outline lg:hover:shadow-[0_10px_24px_rgba(59,35,20,0.08)]"
                 }`}
               >
                 {/* Mobile accordion */}
@@ -85,8 +85,10 @@ export function WhyChooseUs() {
                     aria-expanded={isActive}
                     aria-controls={descriptionId}
                     onClick={() => handleSelect(index)}
-                    className={`flex w-full items-center text-left ${
-                      isActive ? "gap-2.5" : "h-full gap-3.5 px-4"
+                    className={`flex w-full items-center text-left transition-[background-color,opacity] duration-[120ms] ease-out ${
+                      isActive
+                        ? "gap-2.5 active:opacity-90"
+                        : "h-full gap-3.5 rounded-[12px] px-4 hover:bg-light-surface-container-low/60 active:bg-light-surface-container-low"
                     }`}
                   >
                     {isActive ? (
@@ -115,7 +117,7 @@ export function WhyChooseUs() {
                       </span>
                     )}
                   </button>
-                  <div id={descriptionId} hidden={!isActive}>
+                  <div id={descriptionId} hidden={!isActive} className="animate-panel-enter">
                     <p className="mt-3 font-body text-[15px] leading-[25px] text-on-date-brown-container">
                       {item.description}
                     </p>
@@ -127,7 +129,7 @@ export function WhyChooseUs() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => handleSelect(index)}
-                  className={`hidden h-full w-full text-left ${
+                  className={`hidden h-full w-full text-left active:opacity-95 ${
                     isActive
                       ? "lg:flex flex-col"
                       : "lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr]"

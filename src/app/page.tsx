@@ -1,6 +1,7 @@
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { FloatingBottomNav } from "@/components/layout/FloatingBottomNav";
 import { Footer } from "@/components/layout/Footer";
+import { OrderPopupCard } from "@/components/layout/OrderPopupCard";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PackagesSection } from "@/components/sections/PackagesSection";
@@ -26,6 +27,7 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingBottomNav />
+      <OrderPopupCard />
     </div>
   );
 }

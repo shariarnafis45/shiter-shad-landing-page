@@ -64,7 +64,7 @@ export function FAQSection() {
             <WhatsAppOrderButton
               href={whatsappHref}
               label={cta.ctaLabel}
-              className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-jaggery-gold px-4 font-label text-label-lg font-semibold text-on-jaggery-gold transition-colors duration-[120ms] ease-out hover:bg-jaggery-gold/90"
+              className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-jaggery-gold px-4 font-label text-label-lg font-semibold text-on-jaggery-gold transition-[background-color,transform] duration-[120ms] ease-out hover:bg-jaggery-gold/90 active:scale-[0.98] active:bg-jaggery-gold/80"
             />
           </div>
         </div>
@@ -95,8 +95,10 @@ export function FAQSection() {
                     aria-controls={answerId}
                     onClick={() => handleToggle(index)}
                     onKeyDown={(event) => handleTriggerKeyDown(event, index)}
-                    className={`flex w-full items-center gap-3 rounded-[16px] px-4 text-left lg:gap-4 lg:px-6 ${
-                      isOpen ? "pt-4 pb-2 lg:pt-6 lg:pb-4" : "py-4 lg:py-6"
+                    className={`flex w-full items-center gap-3 rounded-[16px] px-4 text-left transition-[background-color,opacity] duration-[120ms] ease-out lg:gap-4 lg:px-6 ${
+                      isOpen
+                        ? "pt-4 pb-2 active:opacity-90 lg:pt-6 lg:pb-4"
+                        : "py-4 hover:bg-light-surface-container-low/60 active:bg-light-surface-container-low lg:py-6"
                     }`}
                   >
                     <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-light-surface-variant font-label text-[12px] leading-none font-semibold text-light-primary lg:size-8 lg:text-[13px]">
@@ -125,7 +127,7 @@ export function FAQSection() {
                   role="region"
                   aria-labelledby={buttonId}
                   hidden={!isOpen}
-                  className="px-4 pb-4 lg:px-6 lg:pb-6"
+                  className="animate-panel-enter px-4 pb-4 lg:px-6 lg:pb-6"
                 >
                   <div className="border-t border-light-outline-variant/70 pt-3 lg:pt-4">
                     <p className="pl-10 font-body text-[14px] leading-[24px] text-light-on-surface-variant lg:pl-12 lg:text-[15px] lg:leading-[26px]">
@@ -150,7 +152,7 @@ export function FAQSection() {
               href={whatsappHref}
               label={cta.ctaLabel}
               icon={<MaterialIcon name="sms" className="text-[16px]" />}
-              className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-jaggery-gold px-3 font-label text-[13px] leading-[18px] font-semibold text-on-jaggery-gold transition-colors duration-[120ms] ease-out hover:bg-jaggery-gold/90"
+              className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-jaggery-gold px-3 font-label text-[13px] leading-[18px] font-semibold text-on-jaggery-gold transition-[background-color,transform] duration-[120ms] ease-out hover:bg-jaggery-gold/90 active:scale-[0.98] active:bg-jaggery-gold/80"
             />
           </div>
         </div>

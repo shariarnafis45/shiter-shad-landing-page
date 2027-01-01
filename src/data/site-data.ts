@@ -5,6 +5,7 @@ import type {
   GalleryContent,
   HeroContent,
   NavigationContent,
+  OrderPopupContent,
   PackagesSectionContent,
   ProductPackage,
   PromoBannerConfig,
@@ -435,4 +436,14 @@ export const navigationContent: NavigationContent = {
     src: brandAssets.emblem.src,
     alt: brandAssets.emblem.alt,
   },
+};
+
+export const orderPopupContent: OrderPopupContent = {
+  reminderLabel: "অর্ডারের রিমাইন্ডার",
+  heading: "খাঁটি পাটালি গুড় নিতে চান?",
+  subtitle: "সরাসরি হোয়াটসঅ্যাপে সহজেই অর্ডার করুন।",
+  ctaLabel: "অর্ডার করুন",
+  closeLabel: "বন্ধ করুন",
+  delayMs: 12000,
+  storageKey: "shiter-shad:order-popup-dismissed",
 };
